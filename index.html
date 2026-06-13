@@ -1,0 +1,2206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conexão Grêmio Estudantil - GUBA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0A2540;
+            --secondary: #0077B6;
+            --accent: #00B4D8;
+            --light-bg: #F0F8FF;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #F0F8FF 0%, #E0F4FF 50%, #F0F8FF 100%);
+            min-height: 100vh;
+        }
+
+        /* Animações suaves */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 10px rgba(0, 180, 216, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(0, 180, 216, 0.6);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .slide-in-left {
+            animation: slideInLeft 0.6s ease-out forwards;
+        }
+
+        /* Gradiente azul elegante */
+        .gradient-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+        }
+
+        .gradient-hover {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+        }
+
+        /* Header */
+        header {
+            background: rgba(10, 37, 64, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--accent);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav a {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(10, 37, 64, 0.9) 0%, rgba(0, 119, 182, 0.8) 100%),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="dots" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="1200" height="600" fill="url(%23dots)"/></svg>');
+            background-size: cover;
+            background-attachment: fixed;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 180, 216, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: -100px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 119, 182, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 2;
+            max-width: 800px;
+            padding: 40px;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            font-weight: 300;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .hero-motto {
+            font-size: 1.1rem;
+            font-style: italic;
+            background: rgba(0, 180, 216, 0.2);
+            padding: 20px 30px;
+            border-left: 4px solid var(--accent);
+            border-radius: 8px;
+            margin: 20px 0;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 180, 216, 0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 180, 216, 0.2);
+            border-color: var(--accent);
+        }
+
+        .quick-access-card {
+            text-align: center;
+            cursor: pointer;
+            background: linear-gradient(135deg, rgba(10, 37, 64, 0.05) 0%, rgba(0, 119, 182, 0.05) 100%);
+        }
+
+        .quick-access-card i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 119, 182, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 119, 182, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--secondary);
+            padding: 12px 28px;
+            border-radius: 8px;
+            border: 2px solid var(--secondary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        /* Section */
+        section {
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: var(--primary);
+            position: relative;
+            text-align: center;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="date"],
+        input[type="time"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid rgba(0, 119, 182, 0.2);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus,
+        input[type="date"]:focus,
+        input[type="time"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Checkbox personalizado */
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--accent);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideInUp 0.3s ease-out;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: var(--accent);
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Event Card */
+        .event-card {
+            background: white;
+            border-left: 4px solid var(--accent);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .event-card:hover {
+            box-shadow: 0 4px 20px rgba(0, 119, 182, 0.15);
+            transform: translateX(4px);
+        }
+
+        .event-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .event-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .event-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 0.9rem;
+            color: #666;
+            margin: 12px 0;
+        }
+
+        .event-meta i {
+            color: var(--accent);
+        }
+
+        /* Team Grid */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .team-member {
+            text-align: center;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .member-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 119, 182, 0.2);
+            border: 4px solid var(--accent);
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .team-member:hover .member-photo {
+            transform: scale(1.05);
+            box-shadow: 0 12px 30px rgba(0, 180, 216, 0.4);
+        }
+
+        .member-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .member-role {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* Suggestion List */
+        .suggestion-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        .suggestion-item:hover {
+            box-shadow: 0 4px 15px rgba(0, 119, 182, 0.15);
+        }
+
+        .suggestion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .suggestion-author {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .suggestion-type {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .type-suggestion {
+            background: #dbeafe;
+            color: #0369a1;
+        }
+
+        .type-complaint {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .type-feedback {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .type-praise {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .suggestion-date {
+            color: #999;
+            font-size: 0.85rem;
+        }
+
+        .suggestion-message {
+            color: #444;
+            line-height: 1.6;
+        }
+
+        /* Admin Dashboard */
+        .admin-dashboard {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 20px;
+        }
+
+        .admin-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 2px solid rgba(0, 119, 182, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .admin-tab {
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .admin-tab.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeInUp 0.3s ease-out;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .admin-table th {
+            background: rgba(0, 119, 182, 0.1);
+            padding: 12px;
+            text-align: left;
+            font-weight: 700;
+            color: var(--primary);
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .admin-table td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(0, 119, 182, 0.1);
+        }
+
+        .admin-table tr:hover {
+            background: rgba(0, 119, 182, 0.05);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 2px solid var(--accent);
+        }
+
+        .contact-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-link {
+            color: var(--accent);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .contact-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .team-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 20px;
+            }
+
+            .member-photo {
+                width: 120px;
+                height: 120px;
+                font-size: 2.5rem;
+            }
+
+            .admin-tabs {
+                overflow-x: auto;
+                gap: 5px;
+            }
+
+            .admin-tab {
+                padding: 10px 15px;
+                font-size: 0.85rem;
+                white-space: nowrap;
+            }
+
+            .modal-content {
+                padding: 25px;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+                background: none;
+                border: none;
+                color: white;
+                font-size: 1.5rem;
+                cursor: pointer;
+            }
+
+            header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 15px 20px;
+            }
+
+            .hero {
+                min-height: 400px;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .mobile-menu {
+                display: none;
+            }
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            animation: slideInUp 0.3s ease-out;
+            max-width: 300px;
+            z-index: 3000;
+        }
+
+        .toast.error {
+            background: #ef4444;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 119, 182, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: rgba(0, 119, 182, 0.2);
+            margin-bottom: 15px;
+        }
+
+        .loader {
+            border: 4px solid rgba(0, 119, 182, 0.1);
+            border-top: 4px solid var(--accent);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 0.8s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="w-full">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="text-white font-bold text-2xl">
+                    <i class="fas fa-graduation-cap" style="color: #00B4D8;"></i> GUBA
+                </div>
+                <div class="hidden sm:block">
+                    <h1 class="text-white font-bold">Conexão Grêmio Estudantil</h1>
+                </div>
+            </div>
+
+            <nav class="hidden md:flex gap-8 items-center">
+                <a href="#inicio" class="text-white hover:text-blue-300 transition">Início</a>
+                <a href="#sugestoes" class="text-white hover:text-blue-300 transition">Sugestões</a>
+                <a href="#eventos" class="text-white hover:text-blue-300 transition">Eventos</a>
+                <a href="#avisos" class="text-white hover:text-blue-300 transition">Avisos</a>
+                <a href="#feriados" class="text-white hover:text-blue-300 transition">Feriados</a>
+                <a href="#equipe" class="text-white hover:text-blue-300 transition">Equipe</a>
+                <a href="#contato" class="text-white hover:text-blue-300 transition">Contato</a>
+                <button id="adminBtn" class="btn-primary">Área Admin</button>
+            </nav>
+
+            <button class="mobile-menu md:hidden" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <nav id="mobileNav" class="hidden md:hidden bg-blue-900 border-t border-blue-400">
+            <a href="#inicio" class="block text-white px-4 py-2 border-b border-blue-800" onclick="closeMobileMenu()">Início</a>
+            <a href="#sugestoes" class="block text-white px-4 py-2 border-b border-blue-800" onclick="closeMobileMenu()">Sugestões</a>
+            <a href="#eventos" class="block text-white px-4 py-2 border-b border-blue-800" onclick="closeMobileMenu()">Eventos</a>
+            <a href="#avisos" class="block text-white px-4 py-2 border-b border-blue-800" onclick="closeMobileMenu()">Avisos</a>
+            <a href="#feriados" class="block text-white px-4 py-2 border-b border-blue-800" onclick="closeMobileMenu()">Feriados</a>
+            <a href="#equipe" class="block text-white px-4 py-2 border-b border-blue-800" onclick="closeMobileMenu()">Equipe</a>
+            <a href="#contato" class="block text-white px-4 py-2 border-b border-blue-800" onclick="closeMobileMenu()">Contato</a>
+            <button id="adminBtnMobile" class="btn-primary w-full m-2" onclick="closeMobileMenu()">Área Admin</button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title fade-in-up">Conexão Grêmio Estudantil</h1>
+            <p class="hero-subtitle">Planejamento mostra a direção, mas são as ações que transformam objetivos em conquistas</p>
+            <div class="hero-motto">
+                "Juntos somos mais fortes. Sua voz importa, suas ideias transformam, suas ações fazem diferença."
+            </div>
+            <div class="flex flex-wrap gap-4 justify-center mt-8">
+                <button class="btn-primary" onclick="document.getElementById('sugestoes').scrollIntoView()">Enviar Sugestão</button>
+                <button class="btn-secondary" onclick="document.getElementById('eventos').scrollIntoView()">Ver Eventos</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Access Cards -->
+    <section class="bg-white py-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="quick-access-card card cursor-pointer" onclick="document.getElementById('sugestoes').scrollIntoView()">
+                    <i class="fas fa-comment-dots"></i>
+                    <h3 class="text-lg font-bold text-blue-900 mt-3">Sugestões</h3>
+                    <p class="text-gray-600 text-sm mt-2">Compartilhe suas ideias</p>
+                </div>
+                <div class="quick-access-card card cursor-pointer" onclick="document.getElementById('eventos').scrollIntoView()">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3 class="text-lg font-bold text-blue-900 mt-3">Eventos</h3>
+                    <p class="text-gray-600 text-sm mt-2">Próximas atividades</p>
+                </div>
+                <div class="quick-access-card card cursor-pointer" onclick="document.getElementById('avisos').scrollIntoView()">
+                    <i class="fas fa-bell"></i>
+                    <h3 class="text-lg font-bold text-blue-900 mt-3">Avisos</h3>
+                    <p class="text-gray-600 text-sm mt-2">Comunicados importantes</p>
+                </div>
+                <div class="quick-access-card card cursor-pointer" onclick="document.getElementById('feriados').scrollIntoView()">
+                    <i class="fas fa-flag"></i>
+                    <h3 class="text-lg font-bold text-blue-900 mt-3">Feriados</h3>
+                    <p class="text-gray-600 text-sm mt-2">Datas importantes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sugestões Section -->
+    <section id="sugestoes" class="bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="section-title">Mural de Sugestões</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-12">
+                <!-- Formulário -->
+                <div class="card">
+                    <h3 class="text-xl font-bold text-blue-900 mb-6">Deixe sua mensagem</h3>
+                    
+                    <div class="form-group">
+                        <label>Nome (opcional)</label>
+                        <input type="text" id="suggestionName" placeholder="Seu nome">
+                    </div>
+
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="anonymousCheck">
+                        <label for="anonymousCheck" style="margin: 0;">Enviar como Anônimo</label>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tipo de Mensagem</label>
+                        <select id="suggestionType">
+                            <option value="suggestion">Sugestão</option>
+                            <option value="complaint">Reclamação</option>
+                            <option value="feedback">Feedback</option>
+                            <option value="praise">Elogio</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mensagem</label>
+                        <textarea id="suggestionMessage" placeholder="Escreva sua mensagem aqui..."></textarea>
+                    </div>
+
+                    <button class="btn-primary w-full" onclick="submitSuggestion()">
+                        <i class="fas fa-paper-plane"></i> Enviar
+                    </button>
+                </div>
+
+                <!-- Lista de Sugestões -->
+                <div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-6">Mensagens Recentes</h3>
+                    <div id="suggestionsList"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eventos Section -->
+    <section id="eventos" class="bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="section-title">Próximos Eventos</h2>
+            
+            <div id="eventsList" class="mt-12 grid gap-6">
+                <!-- Eventos carregados dinamicamente -->
+            </div>
+
+            <div class="text-center mt-12">
+                <p class="text-gray-600 italic">Você será notificado sobre novos eventos!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Avisos Section -->
+    <section id="avisos" class="bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="section-title">Avisos Importantes</h2>
+            
+            <div id="noticesList" class="mt-12 max-w-4xl mx-auto">
+                <!-- Avisos carregados dinamicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Feriados Section -->
+    <section id="feriados" class="bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="section-title">Feriados e Datas Importantes</h2>
+            
+            <div class="mt-12 max-w-4xl mx-auto">
+                <div id="holidaysList" class="grid gap-4">
+                    <!-- Feriados carregados dinamicamente -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Equipe Section -->
+    <section id="equipe" class="bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="section-title">Nossa Equipe</h2>
+            
+            <div class="team-grid" id="teamGrid">
+                <!-- Membros carregados dinamicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato Section -->
+    <section id="contato" class="bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="section-title">Entre em Contato</h2>
+            
+            <div class="mt-12 max-w-4xl mx-auto card">
+                <div class="text-center">
+                    <h3 class="text-xl font-bold text-blue-900 mb-8">Fale Conosco</h3>
+                    
+                    <div class="flex flex-col md:flex-row justify-center gap-8 flex-wrap">
+                        <div>
+                            <h4 class="font-bold text-blue-900 mb-3">WhatsApp</h4>
+                            <a href="https://wa.me/5511999999999" class="contact-link" target="_blank">
+                                <i class="fab fa-whatsapp"></i> (11) 99999-9999
+                            </a>
+                            <p class="text-gray-600 text-sm mt-2">Presidente do Grêmio</p>
+                        </div>
+
+                        <div>
+                            <h4 class="font-bold text-blue-900 mb-3">Instagram</h4>
+                            <a href="https://instagram.com" class="contact-link" target="_blank">
+                                <i class="fab fa-instagram"></i> @GremioGUBA
+                            </a>
+                            <p class="text-gray-600 text-sm mt-2">Siga para atualizações</p>
+                        </div>
+
+                        <div>
+                            <h4 class="font-bold text-blue-900 mb-3">Email</h4>
+                            <a href="mailto:contato@gremio.com.br" class="contact-link">
+                                <i class="fas fa-envelope"></i> contato@gremio.com.br
+                            </a>
+                            <p class="text-gray-600 text-sm mt-2">Envie um email</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="max-w-7xl mx-auto">
+            <p class="text-sm mb-4">© 2024 Grêmio Estudantil GUBA - Conexão Grêmio Estudantil</p>
+            <p class="text-xs text-blue-300">"Planejamento mostra a direção, mas são as ações que transformam objetivos em conquistas."</p>
+        </div>
+    </footer>
+
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Área Administrativa</h2>
+                <button class="close-modal" onclick="closeAdminLogin()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="form-group">
+                <label>Senha de Acesso</label>
+                <input type="password" id="adminPassword" placeholder="Digite a senha" onkeypress="if(event.key === 'Enter') adminLogin()">
+            </div>
+
+            <button class="btn-primary w-full" onclick="adminLogin()">
+                <i class="fas fa-sign-in-alt"></i> Acessar
+            </button>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard Modal -->
+    <div id="adminDashboardModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Dashboard Administrativo</h2>
+                <button class="close-modal" onclick="closeAdminDashboard()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="admin-tabs">
+                <button class="admin-tab active" onclick="switchAdminTab(event, 'messages')">
+                    <i class="fas fa-envelope"></i> Mensagens
+                </button>
+                <button class="admin-tab" onclick="switchAdminTab(event, 'events')">
+                    <i class="fas fa-calendar"></i> Eventos
+                </button>
+                <button class="admin-tab" onclick="switchAdminTab(event, 'notices')">
+                    <i class="fas fa-bullhorn"></i> Avisos
+                </button>
+                <button class="admin-tab" onclick="switchAdminTab(event, 'holidays')">
+                    <i class="fas fa-flag"></i> Feriados
+                </button>
+                <button class="admin-tab" onclick="switchAdminTab(event, 'team')">
+                    <i class="fas fa-users"></i> Equipe
+                </button>
+                <button class="admin-tab" onclick="switchAdminTab(event, 'settings')">
+                    <i class="fas fa-cog"></i> Configurações
+                </button>
+            </div>
+
+            <!-- Tab: Messages -->
+            <div id="messages" class="tab-content active">
+                <h3 class="font-bold text-lg mb-4">Mensagens Recebidas</h3>
+                <div id="adminMessagesList"></div>
+            </div>
+
+            <!-- Tab: Events -->
+            <div id="events" class="tab-content">
+                <h3 class="font-bold text-lg mb-4">Gerenciar Eventos</h3>
+                <div class="mb-6">
+                    <button class="btn-primary" onclick="showEventForm()">
+                        <i class="fas fa-plus"></i> Novo Evento
+                    </button>
+                </div>
+                <div id="adminEventsList"></div>
+                <div id="eventForm" class="hidden mt-6 p-4 bg-blue-50 rounded-lg">
+                    <h4 class="font-bold mb-3">Formulário de Evento</h4>
+                    <input type="hidden" id="eventEditId">
+                    <div class="form-group">
+                        <label>Título</label>
+                        <input type="text" id="eventTitle" placeholder="Título do evento">
+                    </div>
+                    <div class="form-group">
+                        <label>Data</label>
+                        <input type="date" id="eventDate">
+                    </div>
+                    <div class="form-group">
+                        <label>Hora</label>
+                        <input type="time" id="eventTime">
+                    </div>
+                    <div class="form-group">
+                        <label>Local</label>
+                        <input type="text" id="eventLocation" placeholder="Local do evento">
+                    </div>
+                    <div class="form-group">
+                        <label>Descrição</label>
+                        <textarea id="eventDescription" placeholder="Descrição do evento"></textarea>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="btn-primary" onclick="saveEvent()">Salvar Evento</button>
+                        <button class="btn-secondary" onclick="hideEventForm()">Cancelar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Notices -->
+            <div id="notices" class="tab-content">
+                <h3 class="font-bold text-lg mb-4">Gerenciar Avisos</h3>
+                <div class="mb-6">
+                    <button class="btn-primary" onclick="showNoticeForm()">
+                        <i class="fas fa-plus"></i> Novo Aviso
+                    </button>
+                </div>
+                <div id="adminNoticesList"></div>
+                <div id="noticeForm" class="hidden mt-6 p-4 bg-blue-50 rounded-lg">
+                    <h4 class="font-bold mb-3">Formulário de Aviso</h4>
+                    <input type="hidden" id="noticeEditId">
+                    <div class="form-group">
+                        <label>Título</label>
+                        <input type="text" id="noticeTitle" placeholder="Título do aviso">
+                    </div>
+                    <div class="form-group">
+                        <label>Conteúdo</label>
+                        <textarea id="noticeContent" placeholder="Conteúdo do aviso"></textarea>
+                    </div>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="noticeImportant">
+                        <label for="noticeImportant" style="margin: 0;">Marcar como importante</label>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="btn-primary" onclick="saveNotice()">Salvar Aviso</button>
+                        <button class="btn-secondary" onclick="hideNoticeForm()">Cancelar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Holidays -->
+            <div id="holidays" class="tab-content">
+                <h3 class="font-bold text-lg mb-4">Gerenciar Feriados</h3>
+                <div class="mb-6">
+                    <button class="btn-primary" onclick="showHolidayForm()">
+                        <i class="fas fa-plus"></i> Novo Feriado
+                    </button>
+                </div>
+                <div id="adminHolidaysList"></div>
+                <div id="holidayForm" class="hidden mt-6 p-4 bg-blue-50 rounded-lg">
+                    <h4 class="font-bold mb-3">Formulário de Feriado</h4>
+                    <input type="hidden" id="holidayEditId">
+                    <div class="form-group">
+                        <label>Data</label>
+                        <input type="date" id="holidayDate">
+                    </div>
+                    <div class="form-group">
+                        <label>Nome do Feriado</label>
+                        <input type="text" id="holidayName" placeholder="Ex: Dia do Estudante">
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="btn-primary" onclick="saveHoliday()">Salvar Feriado</button>
+                        <button class="btn-secondary" onclick="hideHolidayForm()">Cancelar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Team -->
+            <div id="team" class="tab-content">
+                <h3 class="font-bold text-lg mb-4">Gerenciar Equipe (12 membros)</h3>
+                <div id="adminTeamList" class="grid gap-4"></div>
+                <div id="teamForm" class="mt-6 p-4 bg-blue-50 rounded-lg">
+                    <h4 class="font-bold mb-3">Editar Membro da Equipe</h4>
+                    <input type="hidden" id="teamEditIndex">
+                    <div class="form-group">
+                        <label>Nome Completo</label>
+                        <input type="text" id="teamName" placeholder="Nome completo">
+                    </div>
+                    <div class="form-group">
+                        <label>Função no Grêmio</label>
+                        <input type="text" id="teamRole" placeholder="Ex: Presidente, Secretário, etc">
+                    </div>
+                    <div class="form-group">
+                        <label>Emoji/Inicial (aparecerá como avatar)</label>
+                        <input type="text" id="teamEmoji" placeholder="Ex: 👨‍💼 ou J" maxlength="2">
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="btn-primary" onclick="saveTeamMember()">Salvar Membro</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Settings -->
+            <div id="settings" class="tab-content">
+                <h3 class="font-bold text-lg mb-4">Configurações</h3>
+                <div class="space-y-4">
+                    <button class="btn-primary w-full justify-center gap-2" onclick="exportData()">
+                        <i class="fas fa-download"></i> Exportar Todos os Dados
+                    </button>
+                    <button class="btn-secondary w-full justify-center gap-2" onclick="importData()">
+                        <i class="fas fa-upload"></i> Importar Dados
+                    </button>
+                    <input type="file" id="importFile" accept=".json" style="display: none;" onchange="handleImportFile(event)">
+                    <button class="btn-primary w-full justify-center gap-2" onclick="clearAllData()">
+                        <i class="fas fa-trash"></i> Limpar Todos os Dados
+                    </button>
+                    <button class="btn-secondary w-full justify-center gap-2" onclick="logoutAdmin()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // ============================================================================
+        // CONFIGURATION & CONSTANTS
+        // ============================================================================
+        const ADMIN_PASSWORD = '1206Guba';
+        const STORAGE_KEY = 'guba_gremic_data';
+
+        // ============================================================================
+        // DATA INITIALIZATION
+        // ============================================================================
+        let appData = {
+            suggestions: [],
+            events: [],
+            notices: [],
+            holidays: [],
+            team: []
+        };
+
+        // Default team members
+        const DEFAULT_TEAM = [
+            { name: 'João Silva', role: 'Presidente', emoji: '👨‍💼' },
+            { name: 'Maria Santos', role: 'Vice-Presidente', emoji: '👩‍💼' },
+            { name: 'Pedro Oliveira', role: 'Secretário', emoji: '📝' },
+            { name: 'Ana Costa', role: 'Tesoureira', emoji: '💰' },
+            { name: 'Lucas Ferreira', role: 'Coordenador de Eventos', emoji: '🎉' },
+            { name: 'Juliana Lima', role: 'Coordenadora de Comunicação', emoji: '📢' },
+            { name: 'Carlos Mendes', role: 'Conselheiro', emoji: '🤝' },
+            { name: 'Beatriz Rocha', role: 'Conselheira', emoji: '💡' },
+            { name: 'Roberto Dias', role: 'Membro Ativo', emoji: '⭐' },
+            { name: 'Fernanda Gomes', role: 'Membro Ativo', emoji: '✨' },
+            { name: 'Gustavo Alves', role: 'Membro Ativo', emoji: '🎯' },
+            { name: 'Isabela Martins', role: 'Membro Ativo', emoji: '🏆' }
+        ];
+
+        // Default events
+        const DEFAULT_EVENTS = [
+            {
+                id: 1,
+                title: 'Reunião Geral do Grêmio',
+                date: '2024-07-15',
+                time: '14:00',
+                location: 'Auditório Principal',
+                description: 'Reunião para discutir projetos e atividades do semestre.'
+            },
+            {
+                id: 2,
+                title: 'Festa de Boas-vindas',
+                date: '2024-07-20',
+                time: '18:00',
+                location: 'Pátio da Escola',
+                description: 'Recepção para os novos alunos com música, comida e jogos.'
+            },
+            {
+                id: 3,
+                title: 'Workshop de Liderança',
+                date: '2024-07-25',
+                time: '15:30',
+                location: 'Sala de Conferência',
+                description: 'Palestra com especialista em desenvolvimento de liderança.'
+            }
+        ];
+
+        // Default notices
+        const DEFAULT_NOTICES = [
+            {
+                id: 1,
+                title: 'Inscrições Abertas para Projetos',
+                content: 'As inscrições para novos projetos do grêmio estão abertas até 30 de julho.',
+                important: true,
+                date: new Date().toISOString()
+            },
+            {
+                id: 2,
+                title: 'Mudança de Horário de Atendimento',
+                content: 'A partir de segunda-feira, o atendimento será das 12:00 às 13:00 na sala do grêmio.',
+                important: false,
+                date: new Date().toISOString()
+            }
+        ];
+
+        // Default holidays
+        const DEFAULT_HOLIDAYS = [
+            { date: '2024-07-04', name: 'Recesso de Inverno' },
+            { date: '2024-09-07', name: 'Independência do Brasil' },
+            { date: '2024-10-12', name: 'Nossa Senhora Aparecida' },
+            { date: '2024-11-02', name: 'Finados' },
+            { date: '2024-11-20', name: 'Consciência Negra' },
+            { date: '2024-12-25', name: 'Natal' }
+        ];
+
+        // ============================================================================
+        // INITIALIZATION
+        // ============================================================================
+        function initializeApp() {
+            loadDataFromStorage();
+            renderAllSections();
+            setupEventListeners();
+        }
+
+        function loadDataFromStorage() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if (stored) {
+                try {
+                    appData = JSON.parse(stored);
+                    // Ensure all properties exist
+                    if (!appData.suggestions) appData.suggestions = [];
+                    if (!appData.events) appData.events = DEFAULT_EVENTS;
+                    if (!appData.notices) appData.notices = DEFAULT_NOTICES;
+                    if (!appData.holidays) appData.holidays = DEFAULT_HOLIDAYS;
+                    if (!appData.team) appData.team = DEFAULT_TEAM;
+                } catch (e) {
+                    console.error('Erro ao carregar dados:', e);
+                    resetToDefaults();
+                }
+            } else {
+                resetToDefaults();
+            }
+        }
+
+        function resetToDefaults() {
+            appData = {
+                suggestions: [],
+                events: DEFAULT_EVENTS.map(e => ({ ...e })),
+                notices: DEFAULT_NOTICES.map(n => ({ ...n })),
+                holidays: DEFAULT_HOLIDAYS.map(h => ({ ...h })),
+                team: DEFAULT_TEAM.map(m => ({ ...m }))
+            };
+            saveDataToStorage();
+        }
+
+        function saveDataToStorage() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+        }
+
+        // ============================================================================
+        // RENDER FUNCTIONS
+        // ============================================================================
+        function renderAllSections() {
+            renderSuggestions();
+            renderEvents();
+            renderNotices();
+            renderHolidays();
+            renderTeam();
+        }
+
+        function renderSuggestions() {
+            const container = document.getElementById('suggestionsList');
+            if (appData.suggestions.length === 0) {
+                container.innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i><p>Nenhuma mensagem ainda</p></div>';
+                return;
+            }
+
+            container.innerHTML = appData.suggestions
+                .slice()
+                .reverse()
+                .map((s, index) => {
+                    const date = new Date(s.date).toLocaleDateString('pt-BR', {
+                        day: '2-digit',
+                        month: '2-digit',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+
+                    const typeClass = `type-${s.type}`;
+                    const typeLabel = {
+                        'suggestion': 'Sugestão',
+                        'complaint': 'Reclamação',
+                        'feedback': 'Feedback',
+                        'praise': 'Elogio'
+                    }[s.type];
+
+                    return `
+                        <div class="suggestion-item">
+                            <div class="suggestion-header">
+                                <div>
+                                    <span class="suggestion-author">${s.anonymous ? 'Anônimo' : (s.name || 'Visitante')}</span>
+                                    <span class="suggestion-type ${typeClass}">${typeLabel}</span>
+                                </div>
+                                <span class="suggestion-date">${date}</span>
+                            </div>
+                            <p class="suggestion-message">${escapeHtml(s.message)}</p>
+                        </div>
+                    `;
+                })
+                .join('');
+        }
+
+        function renderEvents() {
+            const container = document.getElementById('eventsList');
+            if (appData.events.length === 0) {
+                container.innerHTML = '<div class="empty-state"><i class="fas fa-calendar"></i><p>Nenhum evento agendado</p></div>';
+                return;
+            }
+
+            container.innerHTML = appData.events
+                .sort((a, b) => new Date(a.date) - new Date(b.date))
+                .map(e => {
+                    const eventDate = new Date(e.date);
+                    const formattedDate = eventDate.toLocaleDateString('pt-BR', {
+                        weekday: 'long',
+                        day: '2-digit',
+                        month: 'long',
+                        year: 'numeric'
+                    });
+
+                    return `
+                        <div class="event-card">
+                            <div class="event-header">
+                                <h3 class="event-title">${escapeHtml(e.title)}</h3>
+                            </div>
+                            <div class="event-meta">
+                                <span><i class="fas fa-calendar-day"></i> ${formattedDate}</span>
+                                <span><i class="fas fa-clock"></i> ${e.time}</span>
+                                <span><i class="fas fa-map-marker-alt"></i> ${escapeHtml(e.location)}</span>
+                            </div>
+                            <p style="color: #555; margin: 12px 0;">${escapeHtml(e.description)}</p>
+                            <button class="btn-primary text-sm" style="padding: 8px 16px;">
+                                <i class="fas fa-check"></i> Confirmar Presença
+                            </button>
+                        </div>
+                    `;
+                })
+                .join('');
+        }
+
+        function renderNotices() {
+            const container = document.getElementById('noticesList');
+            if (appData.notices.length === 0) {
+                container.innerHTML = '<div class="empty-state"><i class="fas fa-bell"></i><p>Nenhum aviso no momento</p></div>';
+                return;
+            }
+
+            container.innerHTML = appData.notices
+                .sort((a, b) => {
+                    if (a.important !== b.important) {
+                        return b.important - a.important;
+                    }
+                    return new Date(b.date) - new Date(a.date);
+                })
+                .map(n => {
+                    const border = n.important ? 'border-l-4 border-red-500' : 'border-l-4 border-yellow-500';
+                    const bg = n.important ? 'bg-red-50' : 'bg-yellow-50';
+                    const icon = n.important ? 'fas fa-exclamation-circle text-red-600' : 'fas fa-info-circle text-yellow-600';
+
+                    return `
+                        <div class="card ${border} ${bg} mb-4">
+                            <div class="flex gap-3">
+                                <i class="fas ${icon}" style="font-size: 1.3rem;"></i>
+                                <div>
+                                    <h4 class="font-bold text-blue-900">${escapeHtml(n.title)}</h4>
+                                    <p style="color: #555; margin-top: 8px;">${escapeHtml(n.content)}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                })
+                .join('');
+        }
+
+        function renderHolidays() {
+            const container = document.getElementById('holidaysList');
+            if (appData.holidays.length === 0) {
+                container.innerHTML = '<div class="empty-state"><i class="fas fa-calendar-xmark"></i><p>Nenhum feriado cadastrado</p></div>';
+                return;
+            }
+
+            container.innerHTML = appData.holidays
+                .sort((a, b) => new Date(a.date) - new Date(b.date))
+                .map(h => {
+                    const date = new Date(h.date);
+                    const formattedDate = date.toLocaleDateString('pt-BR', {
+                        weekday: 'long',
+                        day: '2-digit',
+                        month: 'long',
+                        year: 'numeric'
+                    });
+
+                    return `
+                        <div class="card bg-gradient-to-r from-blue-50 to-cyan-50">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-bold text-blue-900 text-lg">${escapeHtml(h.name)}</h4>
+                                    <p class="text-gray-600 mt-2"><i class="fas fa-calendar"></i> ${formattedDate}</p>
+                                </div>
+                                <i class="fas fa-flag text-cyan-500" style="font-size: 1.5rem;"></i>
+                            </div>
+                        </div>
+                    `;
+                })
+                .join('');
+        }
+
+        function renderTeam() {
+            const container = document.getElementById('teamGrid');
+            if (appData.team.length === 0) {
+                container.innerHTML = '<div class="col-span-full empty-state"><i class="fas fa-users"></i><p>Equipe não configurada</p></div>';
+                return;
+            }
+
+            container.innerHTML = appData.team
+                .map((member, index) => `
+                    <div class="team-member">
+                        <div class="member-photo">${escapeHtml(member.emoji || '👤')}</div>
+                        <h3 class="member-name">${escapeHtml(member.name)}</h3>
+                        <p class="member-role">${escapeHtml(member.role)}</p>
+                    </div>
+                `)
+                .join('');
+        }
+
+        // ============================================================================
+        // SUGGESTIONS
+        // ============================================================================
+        function submitSuggestion() {
+            const name = document.getElementById('suggestionName').value.trim();
+            const anonymous = document.getElementById('anonymousCheck').checked;
+            const type = document.getElementById('suggestionType').value;
+            const message = document.getElementById('suggestionMessage').value.trim();
+
+            if (!message) {
+                showToast('Por favor, escreva uma mensagem!', 'error');
+                return;
+            }
+
+            const suggestion = {
+                id: Date.now(),
+                name: name || '',
+                anonymous: anonymous,
+                type: type,
+                message: message,
+                date: new Date().toISOString()
+            };
+
+            appData.suggestions.push(suggestion);
+            saveDataToStorage();
+            renderSuggestions();
+
+            // Clear form
+            document.getElementById('suggestionName').value = '';
+            document.getElementById('anonymousCheck').checked = false;
+            document.getElementById('suggestionType').value = 'suggestion';
+            document.getElementById('suggestionMessage').value = '';
+
+            showToast('✓ Obrigado! Sua mensagem foi enviada com sucesso!');
+        }
+
+        // ============================================================================
+        // ADMIN FUNCTIONS
+        // ============================================================================
+        function showAdminLogin() {
+            document.getElementById('adminLoginModal').classList.add('show');
+            document.getElementById('adminPassword').focus();
+        }
+
+        function closeAdminLogin() {
+            document.getElementById('adminLoginModal').classList.remove('show');
+            document.getElementById('adminPassword').value = '';
+        }
+
+        function adminLogin() {
+            const password = document.getElementById('adminPassword').value;
+            if (password === ADMIN_PASSWORD) {
+                closeAdminLogin();
+                showAdminDashboard();
+            } else {
+                showToast('Senha incorreta!', 'error');
+                document.getElementById('adminPassword').value = '';
+            }
+        }
+
+        function showAdminDashboard() {
+            document.getElementById('adminDashboardModal').classList.add('show');
+            loadAdminData();
+        }
+
+        function closeAdminDashboard() {
+            document.getElementById('adminDashboardModal').classList.remove('show');
+        }
+
+        function loadAdminData() {
+            renderAdminMessages();
+            renderAdminEvents();
+            renderAdminNotices();
+            renderAdminHolidays();
+            renderAdminTeam();
+        }
+
+        function switchAdminTab(event, tabName) {
+            document.querySelectorAll('.admin-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+
+            event.target.closest('.admin-tab').classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+
+            if (tabName === 'team') {
+                renderAdminTeam();
+            }
+        }
+
+        // Admin Messages
+        function renderAdminMessages() {
+            const container = document.getElementById('adminMessagesList');
+            if (appData.suggestions.length === 0) {
+                container.innerHTML = '<p class="text-gray-600 italic">Nenhuma mensagem recebida</p>';
+                return;
+            }
+
+            container.innerHTML = appData.suggestions
+                .slice()
+                .reverse()
+                .map((s, index) => {
+                    const date = new Date(s.date).toLocaleString('pt-BR');
+                    const typeLabel = {
+                        'suggestion': 'Sugestão',
+                        'complaint': 'Reclamação',
+                        'feedback': 'Feedback',
+                        'praise': 'Elogio'
+                    }[s.type];
+
+                    return `
+                        <div class="card mb-3">
+                            <div class="flex justify-between items-start mb-2">
+                                <div>
+                                    <strong>${s.anonymous ? 'Anônimo' : (s.name || 'Visitante')}</strong>
+                                    <span style="background: #dbeafe; color: #0369a1; padding: 2px 8px; border-radius: 12px; font-size: 0.8rem; margin-left: 8px;">${typeLabel}</span>
+                                </div>
+                                <small style="color: #999;">${date}</small>
+                            </div>
+                            <p>${escapeHtml(s.message)}</p>
+                            <button class="btn-danger text-sm" onclick="deleteMessage(${s.id})" style="margin-top: 10px;">
+                                <i class="fas fa-trash"></i> Deletar
+                            </button>
+                        </div>
+                    `;
+                })
+                .join('');
+        }
+
+        function deleteMessage(id) {
+            if (confirm('Tem certeza que deseja deletar esta mensagem?')) {
+                appData.suggestions = appData.suggestions.filter(s => s.id !== id);
+                saveDataToStorage();
+                renderAdminMessages();
+                renderSuggestions();
+                showToast('Mensagem deletada');
+            }
+        }
+
+        // Admin Events
+        function renderAdminEvents() {
+            const container = document.getElementById('adminEventsList');
+            if (appData.events.length === 0) {
+                container.innerHTML = '<p class="text-gray-600 italic">Nenhum evento cadastrado</p>';
+                return;
+            }
+
+            container.innerHTML = appData.events
+                .map(e => `
+                    <div class="card mb-3">
+                        <div class="flex justify-between items-start">
+                            <div style="flex: 1;">
+                                <strong>${escapeHtml(e.title)}</strong>
+                                <p style="color: #666; font-size: 0.9rem; margin-top: 4px;">
+                                    📅 ${e.date} às ${e.time} - 📍 ${escapeHtml(e.location)}
+                                </p>
+                            </div>
+                            <div style="display: flex; gap: 4px;">
+                                <button class="btn-primary text-sm" onclick="editEvent(${e.id})" style="padding: 4px 8px;">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-danger text-sm" onclick="deleteEvent(${e.id})" style="padding: 4px 8px;">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `)
+                .join('');
+        }
+
+        function showEventForm() {
+            document.getElementById('eventEditId').value = '';
+            document.getElementById('eventTitle').value = '';
+            document.getElementById('eventDate').value = '';
+            document.getElementById('eventTime').value = '';
+            document.getElementById('eventLocation').value = '';
+            document.getElementById('eventDescription').value = '';
+            document.getElementById('eventForm').classList.remove('hidden');
+        }
+
+        function hideEventForm() {
+            document.getElementById('eventForm').classList.add('hidden');
+        }
+
+        function editEvent(id) {
+            const event = appData.events.find(e => e.id === id);
+            if (!event) return;
+
+            document.getElementById('eventEditId').value = id;
+            document.getElementById('eventTitle').value = event.title;
+            document.getElementById('eventDate').value = event.date;
+            document.getElementById('eventTime').value = event.time;
+            document.getElementById('eventLocation').value = event.location;
+            document.getElementById('eventDescription').value = event.description;
+            document.getElementById('eventForm').classList.remove('hidden');
+            document.getElementById('eventTitle').focus();
+        }
+
+        function saveEvent() {
+            const id = document.getElementById('eventEditId').value;
+            const title = document.getElementById('eventTitle').value.trim();
+            const date = document.getElementById('eventDate').value;
+            const time = document.getElementById('eventTime').value;
+            const location = document.getElementById('eventLocation').value.trim();
+            const description = document.getElementById('eventDescription').value.trim();
+
+            if (!title || !date || !time || !location || !description) {
+                showToast('Preencha todos os campos!', 'error');
+                return;
+            }
+
+            if (id) {
+                const event = appData.events.find(e => e.id == id);
+                if (event) {
+                    event.title = title;
+                    event.date = date;
+                    event.time = time;
+                    event.location = location;
+                    event.description = description;
+                }
+            } else {
+                appData.events.push({
+                    id: Date.now(),
+                    title,
+                    date,
+                    time,
+                    location,
+                    description
+                });
+            }
+
+            saveDataToStorage();
+            renderEvents();
+            renderAdminEvents();
+            hideEventForm();
+            showToast(id ? 'Evento atualizado' : 'Evento criado com sucesso');
+        }
+
+        function deleteEvent(id) {
+            if (confirm('Tem certeza que deseja deletar este evento?')) {
+                appData.events = appData.events.filter(e => e.id !== id);
+                saveDataToStorage();
+                renderEvents();
+                renderAdminEvents();
+                showToast('Evento deletado');
+            }
+        }
+
+        // Admin Notices
+        function renderAdminNotices() {
+            const container = document.getElementById('adminNoticesList');
+            if (appData.notices.length === 0) {
+                container.innerHTML = '<p class="text-gray-600 italic">Nenhum aviso cadastrado</p>';
+                return;
+            }
+
+            container.innerHTML = appData.notices
+                .map(n => `
+                    <div class="card mb-3">
+                        <div class="flex justify-between items-start">
+                            <div style="flex: 1;">
+                                <div style="display: flex; gap: 8px; align-items: center;">
+                                    <strong>${escapeHtml(n.title)}</strong>
+                                    ${n.important ? '<span style="background: #fee2e2; color: #991b1b; padding: 2px 8px; border-radius: 12px; font-size: 0.8rem;">Importante</span>' : ''}
+                                </div>
+                                <p style="color: #666; font-size: 0.9rem; margin-top: 4px;">${escapeHtml(n.content)}</p>
+                            </div>
+                            <div style="display: flex; gap: 4px;">
+                                <button class="btn-primary text-sm" onclick="editNotice(${n.id})" style="padding: 4px 8px;">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-danger text-sm" onclick="deleteNotice(${n.id})" style="padding: 4px 8px;">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `)
+                .join('');
+        }
+
+        function showNoticeForm() {
+            document.getElementById('noticeEditId').value = '';
+            document.getElementById('noticeTitle').value = '';
+            document.getElementById('noticeContent').value = '';
+            document.getElementById('noticeImportant').checked = false;
+            document.getElementById('noticeForm').classList.remove('hidden');
+        }
+
+        function hideNoticeForm() {
+            document.getElementById('noticeForm').classList.add('hidden');
+        }
+
+        function editNotice(id) {
+            const notice = appData.notices.find(n => n.id === id);
+            if (!notice) return;
+
+            document.getElementById('noticeEditId').value = id;
+            document.getElementById('noticeTitle').value = notice.title;
+            document.getElementById('noticeContent').value = notice.content;
+            document.getElementById('noticeImportant').checked = notice.important || false;
+            document.getElementById('noticeForm').classList.remove('hidden');
+            document.getElementById('noticeTitle').focus();
+        }
+
+        function saveNotice() {
+            const id = document.getElementById('noticeEditId').value;
+            const title = document.getElementById('noticeTitle').value.trim();
+            const content = document.getElementById('noticeContent').value.trim();
+            const important = document.getElementById('noticeImportant').checked;
+
+            if (!title || !content) {
+                showToast('Preencha todos os campos!', 'error');
+                return;
+            }
+
+            if (id) {
+                const notice = appData.notices.find(n => n.id == id);
+                if (notice) {
+                    notice.title = title;
+                    notice.content = content;
+                    notice.important = important;
+                }
+            } else {
+                appData.notices.push({
+                    id: Date.now(),
+                    title,
+                    content,
+                    important,
+                    date: new Date().toISOString()
+                });
+            }
+
+            saveDataToStorage();
+            renderNotices();
+            renderAdminNotices();
+            hideNoticeForm();
+            showToast(id ? 'Aviso atualizado' : 'Aviso criado com sucesso');
+        }
+
+        function deleteNotice(id) {
+            if (confirm('Tem certeza que deseja deletar este aviso?')) {
+                appData.notices = appData.notices.filter(n => n.id !== id);
+                saveDataToStorage();
+                renderNotices();
+                renderAdminNotices();
+                showToast('Aviso deletado');
+            }
+        }
+
+        // Admin Holidays
+        function renderAdminHolidays() {
+            const container = document.getElementById('adminHolidaysList');
+            if (appData.holidays.length === 0) {
+                container.innerHTML = '<p class="text-gray-600 italic">Nenhum feriado cadastrado</p>';
+                return;
+            }
+
+            container.innerHTML = appData.holidays
+                .map(h => {
+                    const date = new Date(h.date).toLocaleDateString('pt-BR');
+                    return `
+                        <div class="card mb-3">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <strong>${escapeHtml(h.name)}</strong>
+                                    <p style="color: #666; font-size: 0.9rem; margin-top: 4px;">📅 ${date}</p>
+                                </div>
+                                <div style="display: flex; gap: 4px;">
+                                    <button class="btn-primary text-sm" onclick="editHoliday('${h.date}')" style="padding: 4px 8px;">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-danger text-sm" onclick="deleteHoliday('${h.date}')" style="padding: 4px 8px;">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                })
+                .join('');
+        }
+
+        function showHolidayForm() {
+            document.getElementById('holidayEditId').value = '';
+            document.getElementById('holidayDate').value = '';
+            document.getElementById('holidayName').value = '';
+            document.getElementById('holidayForm').classList.remove('hidden');
+        }
+
+        function hideHolidayForm() {
+            document.getElementById('holidayForm').classList.add('hidden');
+        }
+
+        function editHoliday(date) {
+            const holiday = appData.holidays.find(h => h.date === date);
+            if (!holiday) return;
+
+            document.getElementById('holidayEditId').value = date;
+            document.getElementById('holidayDate').value = date;
+            document.getElementById('holidayName').value = holiday.name;
+            document.getElementById('holidayForm').classList.remove('hidden');
+            document.getElementById('holidayName').focus();
+        }
+
+        function saveHoliday() {
+            const oldDate = document.getElementById('holidayEditId').value;
+            const date = document.getElementById('holidayDate').value;
+            const name = document.getElementById('holidayName').value.trim();
+
+            if (!date || !name) {
+                showToast('Preencha todos os campos!', 'error');
+                return;
+            }
+
+            if (oldDate && oldDate !== date) {
+                appData.holidays = appData.holidays.filter(h => h.date !== oldDate);
+            }
+
+            const existing = appData.holidays.find(h => h.date === date);
+            if (existing) {
+                existing.name = name;
+            } else {
+                appData.holidays.push({ date, name });
+            }
+
+            saveDataToStorage();
+            renderHolidays();
+            renderAdminHolidays();
+            hideHolidayForm();
+            showToast('Feriado salvo com sucesso');
+        }
+
+        function deleteHoliday(date) {
+            if (confirm('Tem certeza que deseja deletar este feriado?')) {
+                appData.holidays = appData.holidays.filter(h => h.date !== date);
+                saveDataToStorage();
+                renderHolidays();
+                renderAdminHolidays();
+                showToast('Feriado deletado');
+            }
+        }
+
+        // Admin Team
+        function renderAdminTeam() {
+            const container = document.getElementById('adminTeamList');
+            
+            if (appData.team.length < 12) {
+                while (appData.team.length < 12) {
+                    appData.team.push({ name: '', role: '', emoji: '👤' });
+                }
+            }
+
+            container.innerHTML = appData.team
+                .map((member, index) => `
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                            <div>
+                                <div style="font-size: 2rem; margin-bottom: 8px;">${escapeHtml(member.emoji || '👤')}</div>
+                                <strong>${member.name || '(Vazio)'}</strong>
+                                <p style="color: #666; font-size: 0.9rem;">${member.role || '(Sem função)'}</p>
+                            </div>
+                            <button class="btn-primary" onclick="editTeamMember(${index})" style="padding: 8px 12px;">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        </div>
+                    </div>
+                `)
+                .join('');
+        }
+
+        function editTeamMember(index) {
+            const member = appData.team[index];
+            document.getElementById('teamEditIndex').value = index;
+            document.getElementById('teamName').value = member.name || '';
+            document.getElementById('teamRole').value = member.role || '';
+            document.getElementById('teamEmoji').value = member.emoji || '👤';
+            document.getElementById('teamName').focus();
+        }
+
+        function saveTeamMember() {
+            const index = parseInt(document.getElementById('teamEditIndex').value);
+            const name = document.getElementById('teamName').value.trim();
+            const role = document.getElementById('teamRole').value.trim();
+            const emoji = document.getElementById('teamEmoji').value.trim() || '👤';
+
+            if (index >= 0 && index < 12) {
+                appData.team[index] = { name, role, emoji };
+                saveDataToStorage();
+                renderTeam();
+                renderAdminTeam();
+                showToast('Membro atualizado com sucesso');
+                document.getElementById('teamEditIndex').value = '';
+                document.getElementById('teamName').value = '';
+                document.getElementById('teamRole').value = '';
+                document.getElementById('teamEmoji').value = '👤';
+            }
+        }
+
+        // ============================================================================
+        // DATA EXPORT/IMPORT
+        // ============================================================================
+        function exportData() {
+            const dataStr = JSON.stringify(appData, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `guba-gremic-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Dados exportados com sucesso');
+        }
+
+        function importData() {
+            document.getElementById('importFile').click();
+        }
+
+        function handleImportFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (imported.suggestions && imported.events && imported.notices && imported.holidays && imported.team) {
+                        appData = imported;
+                        saveDataToStorage();
+                        renderAllSections();
+                        loadAdminData();
+                        showToast('✓ Dados importados com sucesso!');
+                    } else {
+                        showToast('Arquivo inválido ou corrompido!', 'error');
+                    }
+                } catch (err) {
+                    showToast('Erro ao importar arquivo!', 'error');
+                    console.error(err);
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function clearAllData() {
+            if (confirm('⚠️ ATENÇÃO! Isso vai deletar TODOS os dados do site. Tem certeza?\n\nEsta ação não pode ser desfeita!')) {
+                if (confirm('Você TEM certeza? Digite "SIM" na próxima caixa se quiser continuar.')) {
+                    resetToDefaults();
+                    loadAdminData();
+                    renderAllSections();
+                    showToast('Todos os dados foram resetados');
+                }
+            }
+        }
+
+        function logoutAdmin() {
+            closeAdminDashboard();
+            showToast('✓ Logout realizado com sucesso');
+        }
+
+        // ============================================================================
+        // UTILITY FUNCTIONS
+        // ============================================================================
+        function escapeHtml(text) {
+            if (!text) return '';
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type === 'error' ? 'error' : ''}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        function toggleMobileMenu() {
+            const nav = document.getElementById('mobileNav');
+            nav.classList.toggle('hidden');
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobileNav').classList.add('hidden');
+        }
+
+        // ============================================================================
+        // EVENT LISTENERS
+        // ============================================================================
+        function setupEventListeners() {
+            document.getElementById('adminBtn').addEventListener('click', showAdminLogin);
+            document.getElementById('adminBtnMobile').addEventListener('click', function(e) {
+                e.preventDefault();
+                closeMobileMenu();
+                showAdminLogin();
+            });
+
+            // Close modals on escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeAdminLogin();
+                    closeAdminDashboard();
+                }
+            });
+
+            // Close modal when clicking outside
+            document.getElementById('adminLoginModal').addEventListener('click', function(e) {
+                if (e.target === this) closeAdminLogin();
+            });
+
+            document.getElementById('adminDashboardModal').addEventListener('click', function(e) {
+                if (e.target === this) closeAdminDashboard();
+            });
+
+            // Enter key on suggestion message
+            document.getElementById('suggestionMessage').addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.key === 'Enter') {
+                    submitSuggestion();
+                }
+            });
+        }
+
+        // ============================================================================
+        // START APP
+        // ============================================================================
+        document.addEventListener('DOMContentLoaded', initializeApp);
+    </script>
+</body>
+</html>
